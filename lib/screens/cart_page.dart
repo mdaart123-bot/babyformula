@@ -47,15 +47,15 @@ class _CartPageState extends State<CartPage> {
         return AlertDialog(
           backgroundColor: AppColors.white,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Text('Order received', style: GoogleFonts.lexendDeca(fontWeight: FontWeight.w600)),
+          title: Text('Commande reçue', style: GoogleFonts.lexendDeca(fontWeight: FontWeight.w600)),
           content: Text(
-            'Thank you, $name. We will confirm $total by phone and deliver to the address you entered.',
+            'Merci, $name. Nous confirmerons $total par téléphone et livrerons à l\'adresse que vous avez saisie.',
             style: GoogleFonts.lexendDeca(height: 1.45, fontSize: 14),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text('Done', style: GoogleFonts.lexendDeca(color: AppColors.forest)),
+              child: Text('Terminé', style: GoogleFonts.lexendDeca(color: AppColors.forest)),
             ),
           ],
         );
@@ -71,14 +71,14 @@ class _CartPageState extends State<CartPage> {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
       children: [
         Text(
-          'Cart',
+          'Panier',
           style: GoogleFonts.lexendDeca(fontSize: 26, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 6),
         Text(
           cart.lines.isEmpty
-              ? 'Your tin rack is empty.'
-              : '${cart.itemCount} item${cart.itemCount == 1 ? '' : 's'} · ${cart.totalLabel}',
+              ? 'Votre étagère à boîtes est vide.'
+              : '${cart.itemCount} article${cart.itemCount == 1 ? '' : 's'} · ${cart.totalLabel}',
           style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 14),
         ),
         const SizedBox(height: 16),
@@ -86,7 +86,7 @@ class _CartPageState extends State<CartPage> {
           AppCard(
             color: AppColors.cream,
             child: Text(
-              'Add formula from Explore, then return here to check out.',
+              'Ajoutez une formule depuis Explorer, puis revenez ici pour passer commande.',
               style: GoogleFonts.lexendDeca(height: 1.45),
             ),
           )
@@ -152,12 +152,12 @@ class _CartPageState extends State<CartPage> {
           ),
           const SizedBox(height: 22),
           Text(
-            'Checkout',
+            'Finaliser la commande',
             style: GoogleFonts.lexendDeca(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
           Text(
-            'Name, phone, and address are required to place the order.',
+            'Le nom, le téléphone et l\'adresse sont requis pour passer la commande.',
             style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 13.5, height: 1.4),
           ),
           const SizedBox(height: 14),
@@ -168,10 +168,10 @@ class _CartPageState extends State<CartPage> {
                 TextFormField(
                   controller: _name,
                   textCapitalization: TextCapitalization.words,
-                  decoration: const InputDecoration(labelText: 'Full name'),
+                  decoration: const InputDecoration(labelText: 'Nom complet'),
                   validator: (value) {
                     if (value == null || value.trim().length < 2) {
-                      return 'Please enter your name';
+                      return 'Veuillez saisir votre nom';
                     }
                     return null;
                   },
@@ -180,11 +180,11 @@ class _CartPageState extends State<CartPage> {
                 TextFormField(
                   controller: _phone,
                   keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(labelText: 'Phone number'),
+                  decoration: const InputDecoration(labelText: 'Numéro de téléphone'),
                   validator: (value) {
                     final digits = (value ?? '').replaceAll(RegExp(r'\D'), '');
                     if (digits.length < 8) {
-                      return 'Enter a valid phone number';
+                      return 'Saisissez un numéro de téléphone valide';
                     }
                     return null;
                   },
@@ -194,17 +194,17 @@ class _CartPageState extends State<CartPage> {
                   controller: _address,
                   maxLines: 3,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(labelText: 'Delivery address'),
+                  decoration: const InputDecoration(labelText: 'Adresse de livraison'),
                   validator: (value) {
                     if (value == null || value.trim().length < 8) {
-                      return 'Enter a full street address';
+                      return 'Saisissez une adresse postale complète';
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: 18),
                 PrimaryButton(
-                  label: 'Place order',
+                  label: 'Passer la commande',
                   icon: Icons.lock_outline,
                   onPressed: _checkout,
                 ),

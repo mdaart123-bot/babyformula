@@ -7,11 +7,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
 
-  testWidgets('Little Leaf home is visible', (tester) async {
+  testWidgets('Vitalac home is visible', (tester) async {
     await tester.pumpWidget(const LittleLeafApp());
     await tester.pump();
 
-    expect(find.text('Little Leaf'), findsWidgets);
+    expect(find.text('Vitalac'), findsWidgets);
     expect(find.text('Home'), findsWidgets);
     expect(find.text('A calmer tin of milk'), findsOneWidget);
   });

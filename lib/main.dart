@@ -38,7 +38,7 @@ class _LittleLeafAppState extends State<LittleLeafApp> {
     return CartScope(
       controller: _cart,
       child: MaterialApp(
-        title: 'Little Leaf',
+        title: 'placeholder name',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         home: const AppShell(),

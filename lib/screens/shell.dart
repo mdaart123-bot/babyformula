@@ -1,3 +1,4 @@
+import 'package:babyformula/screens/fournisseurs_page.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -10,6 +11,7 @@ import 'contact_page.dart';
 import 'explore_page.dart';
 import 'home_page.dart';
 import 'recycle_page.dart';
+import 'fournisseurs_page.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
@@ -24,14 +26,13 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final cart = CartScope.of(context);
-    final titles = ['Home', 'Explore', 'Cart', 'Recycle', 'Contact'];
+    final titles = ['Accueil', 'Explorer', 'Panier', 'Matières premières', 'Fournisseurs', 'Contact'];
 
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 20,
         title: Row(
           children: [
-            const LeafMark(size: 36),
             const SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,6 +67,7 @@ class _AppShellState extends State<AppShell> {
           const ExplorePage(),
           const CartPage(),
           const RecyclePage(),
+          const FournisseursPage(),
           const ContactPage(),
         ],
       ),
@@ -81,22 +83,27 @@ class _AppShellState extends State<AppShell> {
             const NavigationDestination(
               icon: Icon(Icons.home_outlined),
               selectedIcon: Icon(Icons.home),
-              label: 'Home',
+              label: 'Accueil',
             ),
             const NavigationDestination(
               icon: Icon(Icons.storefront_outlined),
               selectedIcon: Icon(Icons.storefront),
-              label: 'Explore',
+              label: 'Explorer',
             ),
             NavigationDestination(
               icon: _CartIcon(count: cart.itemCount, filled: false),
               selectedIcon: _CartIcon(count: cart.itemCount, filled: true),
-              label: 'Cart',
+              label: 'Panier',
             ),
             const NavigationDestination(
               icon: Icon(Icons.recycling_outlined),
               selectedIcon: Icon(Icons.recycling),
-              label: 'Recycle',
+              label: 'Recyclage',
+            ),
+            const NavigationDestination(
+              icon: Icon(Icons.info_outline),
+              selectedIcon: Icon(Icons.info),
+              label: 'Fournisseurs',
             ),
             const NavigationDestination(
               icon: Icon(Icons.mail_outline),

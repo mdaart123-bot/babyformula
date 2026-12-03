@@ -17,7 +17,7 @@ class LeafMark extends StatelessWidget {
         borderRadius: BorderRadius.circular(size * 0.36),
         boxShadow: AppColors.softShadow,
       ),
-      child: Icon(Icons.spa, color: AppColors.forest, size: size * 0.52),
+      child: Icon(Icons.favorite, color: AppColors.forest, size: size * 0.52),
     );
   }
 }

@@ -35,10 +35,10 @@ class HomePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Little Leaf est un aliment de complément pour la diversification, '
-                  'à base de céréales, de légumineuses et de légumes. '
-                  'Les ingrédients sont locaux, la liste est courte, '
-                  'et la lyophilisation préserve ce qui compte pour bébé.',
+                  'Vitalac s\'agit d\'une gamme complète d\'aliments complémentaires, '
+                  'élaborée à partir de légumineuses, de céréales et de légumes locaux. '
+                  'Ces produits sont exempts de conservateurs et d\'additifs chimiques, '
+                  'tout en préservant les nutriments essentiels à la croissance du nourrisson.',
                   style: GoogleFonts.lexendDeca(
                     fontSize: 15,
                     height: 1.55,
@@ -57,21 +57,10 @@ class HomePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 const _IngredientTile(
-                  title: 'Riz et avoine',
-                  body: 'Des céréales douces et faciles à digérer, sources d\'énergie et de fibres.',
+                  title: 'Riz, lentilles et courgettes',
+                  body: 'un mélange complet de céréales, légumes et légumineuses',
                 ),
                 const SizedBox(height: 10),
-                const _IngredientTile(
-                  title: 'Lentilles',
-                  body: 'Riches en lysine, fer, zinc et folates. Associées aux céréales, '
-                      'elles complètent leurs protéines.',
-                ),
-                const SizedBox(height: 10),
-                const _IngredientTile(
-                  title: 'Légumes et fruits',
-                  body: 'Carotte, betterave, courgette et pomme, pour varier les saveurs '
-                      'dès les premières cuillères.',
-                ),
                 const SizedBox(height: 22),
                 AppCard(
                   color: AppColors.cream,
@@ -83,17 +72,6 @@ class HomePage extends StatelessWidget {
                         style: GoogleFonts.lexendDeca(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Trempage des légumineuses, cuisson vapeur, puis lyophilisation : '
-                        'une texture lisse et peu épaisse, des nutriments mieux conservés '
-                        'et une longue conservation.',
-                        style: GoogleFonts.lexendDeca(
-                          fontSize: 13.5,
-                          height: 1.5,
-                          color: AppColors.forest.withValues(alpha: 0.8),
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -148,11 +126,6 @@ class _HeroBlock extends StatelessWidget {
                   ),
                 ),
               ),
-              const Positioned(
-                left: 18,
-                top: 18,
-                child: LeafMark(size: 48),
-              ),
             ],
           ),
           Padding(
@@ -181,7 +154,7 @@ class _HeroBlock extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Dès 6 mois · céréales et légumineuses · lyophilisé',
+                  'Mélange de céréales, légumes et légumineuses, dès 6 mois',
                   style: GoogleFonts.lexendDeca(
                     color: AppColors.cream.withValues(alpha: 0.9),
                     fontSize: 13,
@@ -203,11 +176,11 @@ class _FactRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Row(
       children: [
-        Expanded(child: _FactChip(label: 'Lyophilisé')),
-        SizedBox(width: 10),
         Expanded(child: _FactChip(label: 'Dès 6 mois')),
         SizedBox(width: 10),
-        Expanded(child: _FactChip(label: 'Sans lait')),
+        Expanded(child: _FactChip(label: 'Sans additifs')),
+        SizedBox(width: 10),
+        Expanded(child: _FactChip(label: 'Sans conservateurs')),
       ],
     );
   }
