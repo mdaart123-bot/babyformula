@@ -1,0 +1,49 @@
+diff --git a/lib/screens/shell.dart b/lib/screens/shell.dart
+index 8d7024a..13c1f93 100644
+--- a/lib/screens/shell.dart
++++ b/lib/screens/shell.dart
+@@ -2,10 +2,8 @@ import 'package:babyformula/screens/fournisseurs_page.dart';
+ import 'package:flutter/material.dart';
+ import 'package:google_fonts/google_fonts.dart';
+ 
+-import '../data/catalog.dart';
+ import '../state/cart_controller.dart';
+ import '../theme/app_colors.dart';
+-import '../widgets/leaf_mark.dart';
+ import 'cart_page.dart';
+ import 'contact_page.dart';
+ import 'explore_page.dart';
+@@ -33,26 +31,14 @@ class _AppShellState extends State<AppShell> {
+         titleSpacing: 20,
+         title: Row(
+           children: [
++            Image.asset('assets/images/logo.png', height: 36),
+             const SizedBox(width: 12),
+-            Column(
+-              crossAxisAlignment: CrossAxisAlignment.start,
+-              children: [
+-                Text(
+-                  Catalog.brand,
+-                  style: GoogleFonts.lexendDeca(
+-                    fontSize: 16,
+-                    fontWeight: FontWeight.w600,
+-                    color: AppColors.forest,
+-                  ),
+-                ),
+-                Text(
+-                  titles[_index],
+-                  style: GoogleFonts.lexendDeca(
+-                    fontSize: 12,
+-                    color: AppColors.moss,
+-                  ),
+-                ),
+-              ],
++            Text(
++              titles[_index],
++              style: GoogleFonts.lexendDeca(
++                fontSize: 12,
++                color: AppColors.moss,
++              ),
+             ),
+           ],
+         ),

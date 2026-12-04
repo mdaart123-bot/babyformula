@@ -2,10 +2,8 @@ import 'package:babyformula/screens/fournisseurs_page.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../data/catalog.dart';
 import '../state/cart_controller.dart';
 import '../theme/app_colors.dart';
-import '../widgets/leaf_mark.dart';
 import 'cart_page.dart';
 import 'contact_page.dart';
 import 'explore_page.dart';
@@ -26,33 +24,21 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final cart = CartScope.of(context);
-    final titles = ['Accueil', 'Explorer', 'Panier', 'Matières premières', 'Fournisseurs', 'Contact'];
+    final titles = ['Home', 'Explore', 'Cart', 'Raw materials', 'Suppliers', 'Contact'];
 
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 20,
         title: Row(
           children: [
+            Image.asset('assets/images/logo.png', height: 36),
             const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  Catalog.brand,
-                  style: GoogleFonts.lexendDeca(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.forest,
-                  ),
-                ),
-                Text(
-                  titles[_index],
-                  style: GoogleFonts.lexendDeca(
-                    fontSize: 12,
-                    color: AppColors.moss,
-                  ),
-                ),
-              ],
+            Text(
+              titles[_index],
+              style: GoogleFonts.lexendDeca(
+                fontSize: 12,
+                color: AppColors.moss,
+              ),
             ),
           ],
         ),
@@ -83,27 +69,27 @@ class _AppShellState extends State<AppShell> {
             const NavigationDestination(
               icon: Icon(Icons.home_outlined),
               selectedIcon: Icon(Icons.home),
-              label: 'Accueil',
+              label: 'Home',
             ),
             const NavigationDestination(
               icon: Icon(Icons.storefront_outlined),
               selectedIcon: Icon(Icons.storefront),
-              label: 'Explorer',
+              label: 'Explore',
             ),
             NavigationDestination(
               icon: _CartIcon(count: cart.itemCount, filled: false),
               selectedIcon: _CartIcon(count: cart.itemCount, filled: true),
-              label: 'Panier',
+              label: 'Cart',
             ),
             const NavigationDestination(
               icon: Icon(Icons.recycling_outlined),
               selectedIcon: Icon(Icons.recycling),
-              label: 'Recyclage',
+              label: 'Recycling',
             ),
             const NavigationDestination(
               icon: Icon(Icons.info_outline),
               selectedIcon: Icon(Icons.info),
-              label: 'Fournisseurs',
+              label: 'Suppliers',
             ),
             const NavigationDestination(
               icon: Icon(Icons.mail_outline),

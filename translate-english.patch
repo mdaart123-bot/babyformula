@@ -1,0 +1,99 @@
+diff --git a/lib/data/catalog.dart b/lib/data/catalog.dart
+index b5fb662..0b029dc 100644
+--- a/lib/data/catalog.dart
++++ b/lib/data/catalog.dart
+@@ -188 +188 @@ class Catalog {
+-      title: "Fournisseurs d'Équipements et d'Instrumentation de Laboratoire",
++      title: 'Laboratory Equipment and Instrumentation Suppliers',
+@@ -193 +193 @@ class Catalog {
+-      title: 'Fournisseurs de Céréales et Légumineuses',
++      title: 'Cereal and Legume Suppliers',
+@@ -198 +198 @@ class Catalog {
+-      title: 'Fournisseurs de Fruits et Légumes',
++      title: 'Fruit and Vegetable Suppliers',
+diff --git a/lib/screens/fournisseurs_page.dart b/lib/screens/fournisseurs_page.dart
+index 93cabd8..a7c4bc7 100644
+--- a/lib/screens/fournisseurs_page.dart
++++ b/lib/screens/fournisseurs_page.dart
+@@ -17 +17 @@ class FournisseursPage extends StatelessWidget {
+-          'Fournisseurs',
++          'Suppliers',
+@@ -22 +22 @@ class FournisseursPage extends StatelessWidget {
+-          'Nos catégories de fournisseurs.',
++          'Our supplier categories.',
+diff --git a/lib/screens/home_page.dart b/lib/screens/home_page.dart
+index e017c79..c4bba58 100644
+--- a/lib/screens/home_page.dart
++++ b/lib/screens/home_page.dart
+@@ -29 +29 @@ class HomePage extends StatelessWidget {
+-                  'Une première céréale, tout en douceur',
++                  'A first cereal, gentle from the start',
+@@ -38,4 +38,4 @@ class HomePage extends StatelessWidget {
+-                  'Little Leaf est un aliment de complément pour la diversification, '
+-                  'à base de céréales, de légumineuses et de légumes. '
+-                  'Les ingrédients sont locaux, la liste est courte, '
+-                  'et la lyophilisation préserve ce qui compte pour bébé.',
++                  'Little Leaf is a complementary food for weaning, '
++                  'made from cereals, legumes and vegetables. '
++                  'The ingredients are local, the list is short, '
++                  'and freeze-drying preserves what matters for baby.',
+@@ -52 +52 @@ class HomePage extends StatelessWidget {
+-                  'Dans le sachet',
++                  'In the pouch',
+@@ -60,2 +60,2 @@ class HomePage extends StatelessWidget {
+-                  title: 'Riz et avoine',
+-                  body: 'Des céréales douces et faciles à digérer, sources d\'énergie et de fibres.',
++                  title: 'Rice and oats',
++                  body: 'Gentle, easy-to-digest cereals, sources of energy and fibre.',
+@@ -65,3 +65,3 @@ class HomePage extends StatelessWidget {
+-                  title: 'Lentilles',
+-                  body: 'Riches en lysine, fer, zinc et folates. Associées aux céréales, '
+-                      'elles complètent leurs protéines.',
++                  title: 'Lentils',
++                  body: 'Rich in lysine, iron, zinc and folate. Paired with cereals, '
++                      'they complete the protein.',
+@@ -71,3 +71,3 @@ class HomePage extends StatelessWidget {
+-                  title: 'Légumes et fruits',
+-                  body: 'Carotte, betterave, courgette et pomme, pour varier les saveurs '
+-                      'dès les premières cuillères.',
++                  title: 'Vegetables and fruit',
++                  body: 'Carrot, beetroot, courgette and apple, to vary the flavours '
++                      'from the very first spoonfuls.',
+@@ -82 +82 @@ class HomePage extends StatelessWidget {
+-                        'Pensée pour préserver',
++                        'Designed to preserve',
+@@ -90,3 +90,3 @@ class HomePage extends StatelessWidget {
+-                        'Trempage des légumineuses, cuisson vapeur, puis lyophilisation : '
+-                        'une texture lisse et peu épaisse, des nutriments mieux conservés '
+-                        'et une longue conservation.',
++                        'Soaked legumes, steam cooking, then freeze-drying: '
++                        'a smooth, thin texture, better-preserved nutrients '
++                        'and a long shelf life.',
+@@ -102 +102 @@ class HomePage extends StatelessWidget {
+-                          _TextLink(label: 'Voir la boutique', onTap: onExplore),
++                          _TextLink(label: 'View the shop', onTap: onExplore),
+@@ -104 +104 @@ class HomePage extends StatelessWidget {
+-                          _TextLink(label: 'Voir le recyclage', onTap: onRecycle),
++                          _TextLink(label: 'View recycling', onTap: onRecycle),
+@@ -174 +174 @@ class _HeroBlock extends StatelessWidget {
+-                  'Une nutrition douce,\nde la graine à la cuillère.',
++                  'Gentle nutrition,\nfrom seed to spoon.',
+@@ -184 +184 @@ class _HeroBlock extends StatelessWidget {
+-                  'Dès 6 mois · céréales et légumineuses · lyophilisé',
++                  'From 6 months · cereals and legumes · freeze-dried',
+@@ -206 +206 @@ class _FactRow extends StatelessWidget {
+-        Expanded(child: _FactChip(label: 'Lyophilisé')),
++        Expanded(child: _FactChip(label: 'Freeze-dried')),
+@@ -208 +208 @@ class _FactRow extends StatelessWidget {
+-        Expanded(child: _FactChip(label: 'Dès 6 mois')),
++        Expanded(child: _FactChip(label: 'From 6 months')),
+@@ -210 +210 @@ class _FactRow extends StatelessWidget {
+-        Expanded(child: _FactChip(label: 'Sans lait')),
++        Expanded(child: _FactChip(label: 'Dairy-free')),
+diff --git a/lib/screens/shell.dart b/lib/screens/shell.dart
+index 8e9f9a0..e7b89dc 100644
+--- a/lib/screens/shell.dart
++++ b/lib/screens/shell.dart
+@@ -28 +28 @@ class _AppShellState extends State<AppShell> {
+-    final titles = ['Home', 'Explore', 'Cart', 'Recycle', 'Fournisseurs', 'Contact'];
++    final titles = ['Home', 'Explore', 'Cart', 'Recycle', 'Suppliers', 'Contact'];

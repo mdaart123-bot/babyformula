@@ -46,7 +46,7 @@ class _ExplorePageState extends State<ExplorePage> {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
       children: [
         Text(
-          'Le placard',
+          'The pantry',
           style: GoogleFonts.lexendDeca(
             fontSize: 26,
             fontWeight: FontWeight.w600,
@@ -54,7 +54,7 @@ class _ExplorePageState extends State<ExplorePage> {
         ),
         const SizedBox(height: 6),
         Text(
-          'Parcourez la gamme, puis ajoutez des boîtes à votre panier.',
+          'Browse the range, then add boxes to your cart.',
           style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 14),
         ),
         const SizedBox(height: 16),
@@ -68,7 +68,7 @@ class _ExplorePageState extends State<ExplorePage> {
             controller: _search,
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
-              hintText: 'Rechercher une formule, un âge, une céréale…',
+              hintText: 'Search for a formula, an age, a cereal…',
               prefixIcon: const Icon(Icons.search, color: AppColors.moss),
               suffixIcon: _search.text.isEmpty
                   ? null
@@ -91,27 +91,27 @@ class _ExplorePageState extends State<ExplorePage> {
           child: Row(
             children: [
               _FilterChip(
-                label: 'Tous',
+                label: 'All',
                 selected: _stage == ProductStage.all,
                 onTap: () => setState(() => _stage = ProductStage.all),
               ),
               _FilterChip(
-                label: '1ère catégorie',
+                label: 'Category 1',
                 selected: _stage == ProductStage.stage1,
                 onTap: () => setState(() => _stage = ProductStage.stage1),
               ),
               _FilterChip(
-                label: '2ème catégorie',
+                label: 'Category 2',
                 selected: _stage == ProductStage.stage2,
                 onTap: () => setState(() => _stage = ProductStage.stage2),
               ),
               _FilterChip(
-                label: '3ème catégorie',
+                label: 'Category 3',
                 selected: _stage == ProductStage.stage3,
                 onTap: () => setState(() => _stage = ProductStage.stage3),
               ),
               _FilterChip(
-                label: 'Spécialité',
+                label: 'Specialty',
                 selected: _stage == ProductStage.specialty,
                 onTap: () => setState(() => _stage = ProductStage.specialty),
               ),
@@ -123,7 +123,7 @@ class _ExplorePageState extends State<ExplorePage> {
           Padding(
             padding: const EdgeInsets.only(top: 40),
             child: Text(
-              'Aucun résultat pour cette recherche.',
+              'No results for this search.',
               textAlign: TextAlign.center,
               style: GoogleFonts.lexendDeca(color: AppColors.moss),
             ),
@@ -246,13 +246,13 @@ class _ProductCard extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           PrimaryButton(
-            label: 'Ajouter au panier',
+            label: 'Add to cart',
             icon: Icons.add_shopping_cart_outlined,
             onPressed: () {
               cart.add(product);
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('${product.name} ajouté'),
+                  content: Text('${product.name} added'),
                   behavior: SnackBarBehavior.floating,
                   backgroundColor: AppColors.forest,
                 ),

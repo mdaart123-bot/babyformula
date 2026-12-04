@@ -1,0 +1,753 @@
+diff --git a/lib/data/catalog.dart b/lib/data/catalog.dart
+index 958a620..766e419 100644
+--- a/lib/data/catalog.dart
++++ b/lib/data/catalog.dart
+@@ -13,9 +13,9 @@ class Catalog {
+   static const products = <Product>[
+     Product(
+       id: 's1',
+-      name: 'Nom du produit 1',
+-      subtitle: 'Sous-titre du produit 1',
+-      description: 'Description du produit 1. Texte provisoire à remplacer.',
++      name: 'Product name 1',
++      subtitle: 'Product subtitle 1',
++      description: 'Product description 1. Placeholder text to be replaced.',
+       price: 4300,
+       weight: '800 g',
+       stage: ProductStage.stage1,
+@@ -24,9 +24,9 @@ class Catalog {
+     ),
+     Product(
+       id: 's1n',
+-      name: 'Nom du produit 2',
+-      subtitle: 'Sous-titre du produit 2',
+-      description: 'Description du produit 2. Texte provisoire à remplacer.',
++      name: 'Product name 2',
++      subtitle: 'Product subtitle 2',
++      description: 'Product description 2. Placeholder text to be replaced.',
+       price: 4350,
+       weight: '800 g',
+       stage: ProductStage.stage1,
+@@ -35,9 +35,9 @@ class Catalog {
+     ),
+     Product(
+       id: 's2',
+-      name: 'Nom du produit 3',
+-      subtitle: 'Sous-titre du produit 3',
+-      description: 'Description du produit 3. Texte provisoire à remplacer.',
++      name: 'Product name 3',
++      subtitle: 'Product subtitle 3',
++      description: 'Product description 3. Placeholder text to be replaced.',
+       price: 4050,
+       weight: '800 g',
+       stage: ProductStage.stage2,
+@@ -46,9 +46,9 @@ class Catalog {
+     ),
+     Product(
+       id: 's3',
+-      name: 'Nom du produit 4',
+-      subtitle: 'Sous-titre du produit 4',
+-      description: 'Description du produit 4. Texte provisoire à remplacer.',
++      name: 'Product name 4',
++      subtitle: 'Product subtitle 4',
++      description: 'Product description 4. Placeholder text to be replaced.',
+       price: 3900,
+       weight: '800 g',
+       stage: ProductStage.stage3,
+@@ -57,9 +57,9 @@ class Catalog {
+     ),
+     Product(
+       id: 'gentle',
+-      name: 'Nom du produit 5',
+-      subtitle: 'Sous-titre du produit 5',
+-      description: 'Description du produit 5. Texte provisoire à remplacer.',
++      name: 'Product name 5',
++      subtitle: 'Product subtitle 5',
++      description: 'Product description 5. Placeholder text to be replaced.',
+       price: 4800,
+       weight: '800 g',
+       stage: ProductStage.specialty,
+@@ -68,9 +68,9 @@ class Catalog {
+     ),
+     Product(
+       id: 'goat',
+-      name: 'Nom du produit 6',
+-      subtitle: 'Sous-titre du produit 6',
+-      description: 'Description du produit 6. Texte provisoire à remplacer.',
++      name: 'Product name 6',
++      subtitle: 'Product subtitle 6',
++      description: 'Product description 6. Placeholder text to be replaced.',
+       price: 5200,
+       weight: '800 g',
+       stage: ProductStage.specialty,
+@@ -79,9 +79,9 @@ class Catalog {
+     ),
+     Product(
+       id: 'rtf',
+-      name: 'Nom du produit 7',
+-      subtitle: 'Sous-titre du produit 7',
+-      description: 'Description du produit 7. Texte provisoire à remplacer.',
++      name: 'Product name 7',
++      subtitle: 'Product subtitle 7',
++      description: 'Product description 7. Placeholder text to be replaced.',
+       price: 2700,
+       weight: '8 × 70 ml',
+       stage: ProductStage.stage1,
+@@ -90,9 +90,9 @@ class Catalog {
+     ),
+     Product(
+       id: 'cereal',
+-      name: 'Nom du produit 8',
+-      subtitle: 'Sous-titre du produit 8',
+-      description: 'Description du produit 8. Texte provisoire à remplacer.',
++      name: 'Product name 8',
++      subtitle: 'Product subtitle 8',
++      description: 'Product description 8. Placeholder text to be replaced.',
+       price: 1800,
+       weight: '250 g',
+       stage: ProductStage.stage2,
+@@ -104,40 +104,40 @@ class Catalog {
+   static const waste = <WasteItem>[
+     WasteItem(
+       id: 'whey',
+-      title: 'Solutions de bicarbonate de sodium et d\'acide acétique',
++      title: 'Sodium bicarbonate and acetic acid solutions',
+       category: 'Solution',
+       summary:
+-          'Déstinées aux usines de produits de nettoyage et de désinfection, pour être utilisées dans le nettoyage des sols.',
+-      volume: '20–40 l / semaine',
++          'Intended for cleaning and disinfectant product plants, for use in floor cleaning.',
++      volume: '20–40 L / week',
+       icon: Icons.science_outlined,
+       imageAsset: 'assets/images/waste_whey.jpg',
+     ),
+     WasteItem(
+       id: 'lactose',
+-      title: 'L\'eau de cuisson des lentilles',
+-      category: 'Organique',
++      title: 'Lentil cooking water',
++      category: 'Organic',
+       summary:
+-          'Acheminée vers des usines de produits cosmétiques pour y être réutilisées.',
+-      volume: '40 l / semaine',
++          'Sent to cosmetics plants to be reused.',
++      volume: '40 L / week',
+       icon: Icons.water_drop_rounded,
+       imageAsset: 'assets/images/waste_lactose.jpg',
+     ),
+     WasteItem(
+       id: 'fiber',
+-      title: 'L\'eau de cuisson de riz',
+-      category: 'Organique',
++      title: 'Rice cooking water',
++      category: 'Organic',
+       summary:
+-          'Acheminée vers des usines de produits cosmétiques pour y être réutilisées.',
+-      volume: '40 l / semaine',
++          'Sent to cosmetics plants to be reused.',
++      volume: '40 L / week',
+       icon: Icons.water_drop_rounded,
+       imageAsset: 'assets/images/waste_fiber.jpg',
+     ),
+     WasteItem(
+       id: 'offspec',
+-      title: 'Épluchures de fruits et légumes',
+-      category: 'Organique',
++      title: 'Fruit and vegetable peels',
++      category: 'Organic',
+       summary:
+-          'Acheminées vers des usines de production d\'engrais organiques et d\'aliments pour animaux.',
++          'Sent to plants producing organic fertilizer and animal feed.',
+       volume: 'variable',
+       icon: Icons.inventory_2_outlined,
+       imageAsset: 'assets/images/waste_offspec.jpg',
+@@ -146,17 +146,17 @@ class Catalog {
+     static const supplierCategories = <SupplierCategory>[
+     SupplierCategory(
+       id: 'lab',
+-      title: "Fournisseurs d'Équipements et d'Instrumentation de Laboratoire",
++      title: 'Laboratory Equipment and Instrumentation Suppliers',
+       icon: Icons.science_outlined,
+     ),
+     SupplierCategory(
+       id: 'cereals',
+-      title: 'Fournisseurs de Céréales et Légumineuses',
++      title: 'Cereal and Legume Suppliers',
+       icon: Icons.grain,
+     ),
+     SupplierCategory(
+       id: 'produce',
+-      title: 'Fournisseurs de Fruits et Légumes',
++      title: 'Fruit and Vegetable Suppliers',
+       icon: Icons.shopping_basket_outlined,
+     ),
+   ];
+diff --git a/lib/screens/cart_page.dart b/lib/screens/cart_page.dart
+index ea32e91..b339043 100644
+--- a/lib/screens/cart_page.dart
++++ b/lib/screens/cart_page.dart
+@@ -47,15 +47,15 @@ class _CartPageState extends State<CartPage> {
+         return AlertDialog(
+           backgroundColor: AppColors.white,
+           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+-          title: Text('Commande reçue', style: GoogleFonts.lexendDeca(fontWeight: FontWeight.w600)),
++          title: Text('Order received', style: GoogleFonts.lexendDeca(fontWeight: FontWeight.w600)),
+           content: Text(
+-            'Merci, $name. Nous confirmerons $total par téléphone et livrerons à l\'adresse que vous avez saisie.',
++            'Thank you, $name. We will confirm $total by phone and deliver to the address you entered.',
+             style: GoogleFonts.lexendDeca(height: 1.45, fontSize: 14),
+           ),
+           actions: [
+             TextButton(
+               onPressed: () => Navigator.pop(context),
+-              child: Text('Terminé', style: GoogleFonts.lexendDeca(color: AppColors.forest)),
++              child: Text('Done', style: GoogleFonts.lexendDeca(color: AppColors.forest)),
+             ),
+           ],
+         );
+@@ -71,14 +71,14 @@ class _CartPageState extends State<CartPage> {
+       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+       children: [
+         Text(
+-          'Panier',
++          'Cart',
+           style: GoogleFonts.lexendDeca(fontSize: 26, fontWeight: FontWeight.w600),
+         ),
+         const SizedBox(height: 6),
+         Text(
+           cart.lines.isEmpty
+-              ? 'Votre étagère à boîtes est vide.'
+-              : '${cart.itemCount} article${cart.itemCount == 1 ? '' : 's'} · ${cart.totalLabel}',
++              ? 'Your box shelf is empty.'
++              : '${cart.itemCount} item${cart.itemCount == 1 ? '' : 's'} · ${cart.totalLabel}',
+           style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 14),
+         ),
+         const SizedBox(height: 16),
+@@ -86,7 +86,7 @@ class _CartPageState extends State<CartPage> {
+           AppCard(
+             color: AppColors.cream,
+             child: Text(
+-              'Ajoutez une formule depuis Explorer, puis revenez ici pour passer commande.',
++              'Add a formula from Explore, then come back here to place your order.',
+               style: GoogleFonts.lexendDeca(height: 1.45),
+             ),
+           )
+@@ -152,12 +152,12 @@ class _CartPageState extends State<CartPage> {
+           ),
+           const SizedBox(height: 22),
+           Text(
+-            'Finaliser la commande',
++            'Complete your order',
+             style: GoogleFonts.lexendDeca(fontSize: 18, fontWeight: FontWeight.w600),
+           ),
+           const SizedBox(height: 8),
+           Text(
+-            'Le nom, le téléphone et l\'adresse sont requis pour passer la commande.',
++            'Name, phone and address are required to place the order.',
+             style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 13.5, height: 1.4),
+           ),
+           const SizedBox(height: 14),
+@@ -168,10 +168,10 @@ class _CartPageState extends State<CartPage> {
+                 TextFormField(
+                   controller: _name,
+                   textCapitalization: TextCapitalization.words,
+-                  decoration: const InputDecoration(labelText: 'Nom complet'),
++                  decoration: const InputDecoration(labelText: 'Full name'),
+                   validator: (value) {
+                     if (value == null || value.trim().length < 2) {
+-                      return 'Veuillez saisir votre nom';
++                      return 'Please enter your name';
+                     }
+                     return null;
+                   },
+@@ -180,11 +180,11 @@ class _CartPageState extends State<CartPage> {
+                 TextFormField(
+                   controller: _phone,
+                   keyboardType: TextInputType.phone,
+-                  decoration: const InputDecoration(labelText: 'Numéro de téléphone'),
++                  decoration: const InputDecoration(labelText: 'Phone number'),
+                   validator: (value) {
+                     final digits = (value ?? '').replaceAll(RegExp(r'\D'), '');
+                     if (digits.length < 8) {
+-                      return 'Saisissez un numéro de téléphone valide';
++                      return 'Enter a valid phone number';
+                     }
+                     return null;
+                   },
+@@ -194,17 +194,17 @@ class _CartPageState extends State<CartPage> {
+                   controller: _address,
+                   maxLines: 3,
+                   textCapitalization: TextCapitalization.sentences,
+-                  decoration: const InputDecoration(labelText: 'Adresse de livraison'),
++                  decoration: const InputDecoration(labelText: 'Delivery address'),
+                   validator: (value) {
+                     if (value == null || value.trim().length < 8) {
+-                      return 'Saisissez une adresse postale complète';
++                      return 'Enter a complete postal address';
+                     }
+                     return null;
+                   },
+                 ),
+                 const SizedBox(height: 18),
+                 PrimaryButton(
+-                  label: 'Passer la commande',
++                  label: 'Place order',
+                   icon: Icons.lock_outline,
+                   onPressed: _checkout,
+                 ),
+diff --git a/lib/screens/contact_page.dart b/lib/screens/contact_page.dart
+index 0b0cd44..ac90424 100644
+--- a/lib/screens/contact_page.dart
++++ b/lib/screens/contact_page.dart
+@@ -33,10 +33,10 @@ class _ContactPageState extends State<ContactPage> {
+     if (!(_formKey.currentState?.validate() ?? false)) return;
+     setState(() => _sending = true);
+     final sent = await MailHelper.send(
+-      subject: 'Message de ${_name.text.trim()}',
++      subject: 'Message from ${_name.text.trim()}',
+       body:
+-          'Nom : ${_name.text.trim()}\n'
+-          'E-mail : ${_email.text.trim()}\n\n'
++          'Name: ${_name.text.trim()}\n'
++          'Email: ${_email.text.trim()}\n\n'
+           '${_message.text.trim()}',
+     );
+     if (!mounted) return;
+@@ -45,8 +45,8 @@ class _ContactPageState extends State<ContactPage> {
+       SnackBar(
+         content: Text(
+           sent
+-              ? 'Ouverture de votre application de messagerie pour écrire à ${Catalog.email}'
+-              : 'Impossible d\'ouvrir la messagerie. Écrivez-nous à ${Catalog.email}',
++              ? 'Opening your mail app to write to ${Catalog.email}'
++              : 'Could not open your mail app. Write to us at ${Catalog.email}',
+         ),
+         backgroundColor: AppColors.forest,
+         behavior: SnackBarBehavior.floating,
+@@ -60,12 +60,12 @@ class _ContactPageState extends State<ContactPage> {
+       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+       children: [
+         Text(
+-          'Contactez-nous',
++          'Contact us',
+           style: GoogleFonts.lexendDeca(fontSize: 26, fontWeight: FontWeight.w600),
+         ),
+         const SizedBox(height: 6),
+         Text(
+-          'Un court message suffit. Le formulaire ouvre votre application de messagerie avec l\'adresse de l\'équipe Vitalac.',
++          'A short message is enough. The form opens your mail app with the Vitalac team\'s address.',
+           style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 14, height: 1.45),
+         ),
+         const SizedBox(height: 16),
+@@ -89,7 +89,7 @@ class _ContactPageState extends State<ContactPage> {
+               ),
+               const SizedBox(height: 10),
+               Text(
+-                'En semaine 9:00–17:00',
++                'Weekdays 9:00–17:00',
+                 style: GoogleFonts.lexendDeca(
+                   color: AppColors.cream.withValues(alpha: 0.85),
+                   fontSize: 13,
+@@ -106,19 +106,19 @@ class _ContactPageState extends State<ContactPage> {
+               TextFormField(
+                 controller: _name,
+                 textCapitalization: TextCapitalization.words,
+-                decoration: const InputDecoration(labelText: 'Nom'),
++                decoration: const InputDecoration(labelText: 'Name'),
+                 validator: (value) =>
+-                    value == null || value.trim().isEmpty ? 'Veuillez saisir votre nom' : null,
++                    value == null || value.trim().isEmpty ? 'Please enter your name' : null,
+               ),
+               const SizedBox(height: 12),
+               TextFormField(
+                 controller: _email,
+                 keyboardType: TextInputType.emailAddress,
+-                decoration: const InputDecoration(labelText: 'Votre e-mail'),
++                decoration: const InputDecoration(labelText: 'Your email'),
+                 validator: (value) {
+                   final text = value?.trim() ?? '';
+                   if (!text.contains('@') || !text.contains('.')) {
+-                    return 'Saisissez une adresse e-mail valide';
++                    return 'Enter a valid email address';
+                   }
+                   return null;
+                 },
+@@ -130,11 +130,11 @@ class _ContactPageState extends State<ContactPage> {
+                 textCapitalization: TextCapitalization.sentences,
+                 decoration: const InputDecoration(labelText: 'Message'),
+                 validator: (value) =>
+-                    value == null || value.trim().length < 8 ? 'Écrivez un court message' : null,
++                    value == null || value.trim().length < 8 ? 'Write a short message' : null,
+               ),
+               const SizedBox(height: 18),
+               PrimaryButton(
+-                label: _sending ? 'Ouverture de la messagerie…' : 'Envoyer l\'e-mail',
++                label: _sending ? 'Opening mail app…' : 'Send email',
+                 icon: Icons.send_outlined,
+                 onPressed: _sending ? null : _send,
+               ),
+diff --git a/lib/screens/explore_page.dart b/lib/screens/explore_page.dart
+index 4090b6d..e2437ec 100644
+--- a/lib/screens/explore_page.dart
++++ b/lib/screens/explore_page.dart
+@@ -46,7 +46,7 @@ class _ExplorePageState extends State<ExplorePage> {
+       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+       children: [
+         Text(
+-          'Le placard',
++          'The pantry',
+           style: GoogleFonts.lexendDeca(
+             fontSize: 26,
+             fontWeight: FontWeight.w600,
+@@ -54,7 +54,7 @@ class _ExplorePageState extends State<ExplorePage> {
+         ),
+         const SizedBox(height: 6),
+         Text(
+-          'Parcourez la gamme, puis ajoutez des boîtes à votre panier.',
++          'Browse the range, then add boxes to your cart.',
+           style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 14),
+         ),
+         const SizedBox(height: 16),
+@@ -68,7 +68,7 @@ class _ExplorePageState extends State<ExplorePage> {
+             controller: _search,
+             onChanged: (_) => setState(() {}),
+             decoration: InputDecoration(
+-              hintText: 'Rechercher une formule, un âge, une céréale…',
++              hintText: 'Search for a formula, an age, a cereal…',
+               prefixIcon: const Icon(Icons.search, color: AppColors.moss),
+               suffixIcon: _search.text.isEmpty
+                   ? null
+@@ -91,27 +91,27 @@ class _ExplorePageState extends State<ExplorePage> {
+           child: Row(
+             children: [
+               _FilterChip(
+-                label: 'Tous',
++                label: 'All',
+                 selected: _stage == ProductStage.all,
+                 onTap: () => setState(() => _stage = ProductStage.all),
+               ),
+               _FilterChip(
+-                label: '1ère catégorie',
++                label: 'Category 1',
+                 selected: _stage == ProductStage.stage1,
+                 onTap: () => setState(() => _stage = ProductStage.stage1),
+               ),
+               _FilterChip(
+-                label: '2ème catégorie',
++                label: 'Category 2',
+                 selected: _stage == ProductStage.stage2,
+                 onTap: () => setState(() => _stage = ProductStage.stage2),
+               ),
+               _FilterChip(
+-                label: '3ème catégorie',
++                label: 'Category 3',
+                 selected: _stage == ProductStage.stage3,
+                 onTap: () => setState(() => _stage = ProductStage.stage3),
+               ),
+               _FilterChip(
+-                label: 'Spécialité',
++                label: 'Specialty',
+                 selected: _stage == ProductStage.specialty,
+                 onTap: () => setState(() => _stage = ProductStage.specialty),
+               ),
+@@ -123,7 +123,7 @@ class _ExplorePageState extends State<ExplorePage> {
+           Padding(
+             padding: const EdgeInsets.only(top: 40),
+             child: Text(
+-              'Aucun résultat pour cette recherche.',
++              'No results for this search.',
+               textAlign: TextAlign.center,
+               style: GoogleFonts.lexendDeca(color: AppColors.moss),
+             ),
+@@ -246,13 +246,13 @@ class _ProductCard extends StatelessWidget {
+           ),
+           const SizedBox(height: 14),
+           PrimaryButton(
+-            label: 'Ajouter au panier',
++            label: 'Add to cart',
+             icon: Icons.add_shopping_cart_outlined,
+             onPressed: () {
+               cart.add(product);
+               ScaffoldMessenger.of(context).showSnackBar(
+                 SnackBar(
+-                  content: Text('${product.name} ajouté'),
++                  content: Text('${product.name} added'),
+                   behavior: SnackBarBehavior.floating,
+                   backgroundColor: AppColors.forest,
+                 ),
+diff --git a/lib/screens/fournisseurs_page.dart b/lib/screens/fournisseurs_page.dart
+index f104a96..c4708e2 100644
+--- a/lib/screens/fournisseurs_page.dart
++++ b/lib/screens/fournisseurs_page.dart
+@@ -14,12 +14,12 @@ class FournisseursPage extends StatelessWidget {
+       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+       children: [
+         Text(
+-          'Fournisseurs',
++          'Suppliers',
+           style: GoogleFonts.lexendDeca(fontSize: 26, fontWeight: FontWeight.w600),
+         ),
+         const SizedBox(height: 6),
+         Text(
+-          'Nos catégories de fournisseurs.',
++          'Our supplier categories.',
+           style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 14, height: 1.45),
+         ),
+         const SizedBox(height: 16),
+diff --git a/lib/screens/home_page.dart b/lib/screens/home_page.dart
+index 1d31ba4..b6305c6 100644
+--- a/lib/screens/home_page.dart
++++ b/lib/screens/home_page.dart
+@@ -26,7 +26,7 @@ class HomePage extends StatelessWidget {
+                 const _HeroBlock(),
+                 const SizedBox(height: 22),
+                 Text(
+-                  'Une première céréale, tout en douceur',
++                  'A first cereal, gentle from the very start',
+                   style: GoogleFonts.lexendDeca(
+                     fontSize: 26,
+                     fontWeight: FontWeight.w600,
+@@ -35,10 +35,10 @@ class HomePage extends StatelessWidget {
+                 ),
+                 const SizedBox(height: 10),
+                 Text(
+-                  'Vitalac s\'agit d\'une gamme complète d\'aliments complémentaires, '
+-                  'élaborée à partir de légumineuses, de céréales et de légumes locaux. '
+-                  'Ces produits sont exempts de conservateurs et d\'additifs chimiques, '
+-                  'tout en préservant les nutriments essentiels à la croissance du nourrisson.',
++                  'Vitalac is a complete range of complementary foods, '
++                  'made from local legumes, cereals and vegetables. '
++                  'These products contain no preservatives or chemical additives, '
++                  'while preserving the nutrients essential to infant growth.',
+                   style: GoogleFonts.lexendDeca(
+                     fontSize: 15,
+                     height: 1.55,
+@@ -49,7 +49,7 @@ class HomePage extends StatelessWidget {
+                 const _FactRow(),
+                 const SizedBox(height: 22),
+                 Text(
+-                  'Dans le sachet',
++                  'In the pouch',
+                   style: GoogleFonts.lexendDeca(
+                     fontSize: 18,
+                     fontWeight: FontWeight.w600,
+@@ -57,8 +57,8 @@ class HomePage extends StatelessWidget {
+                 ),
+                 const SizedBox(height: 12),
+                 const _IngredientTile(
+-                  title: 'Riz, lentilles et courgettes',
+-                  body: 'un mélange complet de céréales, légumes et légumineuses',
++                  title: 'Rice, lentils and zucchini',
++                  body: 'a complete blend of cereals, vegetables and legumes',
+                 ),
+                 const SizedBox(height: 10),
+                 const SizedBox(height: 22),
+@@ -68,7 +68,7 @@ class HomePage extends StatelessWidget {
+                     crossAxisAlignment: CrossAxisAlignment.start,
+                     children: [
+                       Text(
+-                        'Pensée pour préserver',
++                        'Designed to preserve',
+                         style: GoogleFonts.lexendDeca(
+                           fontSize: 16,
+                           fontWeight: FontWeight.w600,
+@@ -77,9 +77,9 @@ class HomePage extends StatelessWidget {
+                       const SizedBox(height: 14),
+                       Row(
+                         children: [
+-                          _TextLink(label: 'Voir la boutique', onTap: onExplore),
++                          _TextLink(label: 'Browse the shop', onTap: onExplore),
+                           const SizedBox(width: 18),
+-                          _TextLink(label: 'Voir le recyclage', onTap: onRecycle),
++                          _TextLink(label: 'See recycling', onTap: onRecycle),
+                         ],
+                       ),
+                     ],
+@@ -144,7 +144,7 @@ class _HeroBlock extends StatelessWidget {
+                 ),
+                 const SizedBox(height: 8),
+                 Text(
+-                  'Une nutrition douce,\nde la graine à la cuillère.',
++                  'Gentle nutrition,\nfrom seed to spoon.',
+                   style: GoogleFonts.lexendDeca(
+                     color: AppColors.white,
+                     fontSize: 28,
+@@ -154,7 +154,7 @@ class _HeroBlock extends StatelessWidget {
+                 ),
+                 const SizedBox(height: 12),
+                 Text(
+-                  'Mélange de céréales, légumes et légumineuses, dès 6 mois',
++                  'A blend of cereals, vegetables and legumes, from 6 months',
+                   style: GoogleFonts.lexendDeca(
+                     color: AppColors.cream.withValues(alpha: 0.9),
+                     fontSize: 13,
+@@ -176,11 +176,11 @@ class _FactRow extends StatelessWidget {
+   Widget build(BuildContext context) {
+     return const Row(
+       children: [
+-        Expanded(child: _FactChip(label: 'Dès 6 mois')),
++        Expanded(child: _FactChip(label: 'From 6 months')),
+         SizedBox(width: 10),
+-        Expanded(child: _FactChip(label: 'Sans additifs')),
++        Expanded(child: _FactChip(label: 'No additives')),
+         SizedBox(width: 10),
+-        Expanded(child: _FactChip(label: 'Sans conservateurs')),
++        Expanded(child: _FactChip(label: 'No preservatives')),
+       ],
+     );
+   }
+diff --git a/lib/screens/recycle_page.dart b/lib/screens/recycle_page.dart
+index 4266e3a..82ca0e1 100644
+--- a/lib/screens/recycle_page.dart
++++ b/lib/screens/recycle_page.dart
+@@ -58,7 +58,7 @@ class _RecyclePageState extends State<RecyclePage> {
+                   ),
+                   const SizedBox(height: 16),
+                   Text(
+-                    'Contact direct uniquement',
++                    'Direct contact only',
+                     style: GoogleFonts.lexendDeca(
+                       fontSize: 20,
+                       fontWeight: FontWeight.w600,
+@@ -66,7 +66,7 @@ class _RecyclePageState extends State<RecyclePage> {
+                   ),
+                   const SizedBox(height: 8),
+                   Text(
+-                    'Les flux de déchets ne sont pas vendus en boutique. Dites-nous qui vous êtes et nous écrirons à l\'équipe de l\'usine.',
++                    'Waste streams are not sold in the shop. Tell us who you are and we will write to the plant team.',
+                     style: GoogleFonts.lexendDeca(
+                       color: AppColors.moss,
+                       fontSize: 13.5,
+@@ -90,38 +90,38 @@ class _RecyclePageState extends State<RecyclePage> {
+                   const SizedBox(height: 14),
+                   TextFormField(
+                     controller: name,
+-                    decoration: const InputDecoration(labelText: 'Votre nom'),
++                    decoration: const InputDecoration(labelText: 'Your name'),
+                     validator: (value) =>
+-                        value == null || value.trim().isEmpty ? 'Obligatoire' : null,
++                        value == null || value.trim().isEmpty ? 'Required' : null,
+                   ),
+                   const SizedBox(height: 10),
+                   TextFormField(
+                     controller: phone,
+                     keyboardType: TextInputType.phone,
+-                    decoration: const InputDecoration(labelText: 'Téléphone'),
++                    decoration: const InputDecoration(labelText: 'Phone'),
+                     validator: (value) =>
+-                        value == null || value.trim().length < 8 ? 'Obligatoire' : null,
++                        value == null || value.trim().length < 8 ? 'Required' : null,
+                   ),
+                   const SizedBox(height: 10),
+                   TextFormField(
+                     controller: note,
+                     maxLines: 3,
+-                    decoration: const InputDecoration(labelText: 'Usage prévu'),
++                    decoration: const InputDecoration(labelText: 'Intended use'),
+                   ),
+                   const SizedBox(height: 16),
+                   PrimaryButton(
+-                    label: 'Écrire à l\'usine',
++                    label: 'Write to the plant',
+                     icon: Icons.mail_outline,
+                     onPressed: () async {
+                       if (!(formKey.currentState?.validate() ?? false)) return;
+                       final titles = _chosen.map((item) => item.title).join(', ');
+                       final sent = await MailHelper.send(
+-                        subject: 'Demande sur les déchets : $titles',
++                        subject: 'Waste request: $titles',
+                         body:
+-                            'Nom : ${name.text.trim()}\n'
+-                            'Téléphone : ${phone.text.trim()}\n'
+-                            'Flux : $titles\n'
+-                            'Usage : ${note.text.trim()}',
++                            'Name: ${name.text.trim()}\n'
++                            'Phone: ${phone.text.trim()}\n'
++                            'Streams: $titles\n'
++                            'Use: ${note.text.trim()}',
+                       );
+                       if (context.mounted) {
+                         Navigator.pop(context);
+@@ -129,8 +129,8 @@ class _RecyclePageState extends State<RecyclePage> {
+                           SnackBar(
+                             content: Text(
+                               sent
+-                                  ? 'Ouverture de votre application de messagerie'
+-                                  : 'Impossible d\'ouvrir la messagerie. Écrivez à ${Catalog.email}',
++                                  ? 'Opening your mail app'
++                                  : 'Could not open your mail app. Write to ${Catalog.email}',
+                             ),
+                             backgroundColor: AppColors.forest,
+                             behavior: SnackBarBehavior.floating,
+@@ -158,12 +158,12 @@ class _RecyclePageState extends State<RecyclePage> {
+       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+       children: [
+         Text(
+-          'Recyclage',
++          'Recycling',
+           style: GoogleFonts.lexendDeca(fontSize: 26, fontWeight: FontWeight.w600),
+         ),
+         const SizedBox(height: 6),
+         Text(
+-          'Sous-produits de la ligne de formules. Sélectionnez les flux souhaités, puis demandez-les par contact direct.',
++          'By-products of the formula line. Select the streams you want, then request them through direct contact.',
+           style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 14, height: 1.45),
+         ),
+         const SizedBox(height: 16),
+@@ -249,8 +249,8 @@ class _RecyclePageState extends State<RecyclePage> {
+         const SizedBox(height: 8),
+         PrimaryButton(
+           label: _selected.isEmpty
+-              ? 'Sélectionnez un type de déchet'
+-              : 'Demander ${_selected.length} flux',
++              ? 'Select a waste type'
++              : 'Request ${_selected.length} stream${_selected.length == 1 ? '' : 's'}',
+           icon: Icons.handshake_outlined,
+           onPressed: _selected.isEmpty ? null : _requestContact,
+         ),
+diff --git a/lib/screens/shell.dart b/lib/screens/shell.dart
+index 8d7024a..10fe6a6 100644
+--- a/lib/screens/shell.dart
++++ b/lib/screens/shell.dart
+@@ -26,7 +26,7 @@ class _AppShellState extends State<AppShell> {
+   @override
+   Widget build(BuildContext context) {
+     final cart = CartScope.of(context);
+-    final titles = ['Accueil', 'Explorer', 'Panier', 'Matières premières', 'Fournisseurs', 'Contact'];
++    final titles = ['Home', 'Explore', 'Cart', 'Raw materials', 'Suppliers', 'Contact'];
+ 
+     return Scaffold(
+       appBar: AppBar(
+@@ -83,27 +83,27 @@ class _AppShellState extends State<AppShell> {
+             const NavigationDestination(
+               icon: Icon(Icons.home_outlined),
+               selectedIcon: Icon(Icons.home),
+-              label: 'Accueil',
++              label: 'Home',
+             ),
+             const NavigationDestination(
+               icon: Icon(Icons.storefront_outlined),
+               selectedIcon: Icon(Icons.storefront),
+-              label: 'Explorer',
++              label: 'Explore',
+             ),
+             NavigationDestination(
+               icon: _CartIcon(count: cart.itemCount, filled: false),
+               selectedIcon: _CartIcon(count: cart.itemCount, filled: true),
+-              label: 'Panier',
++              label: 'Cart',
+             ),
+             const NavigationDestination(
+               icon: Icon(Icons.recycling_outlined),
+               selectedIcon: Icon(Icons.recycling),
+-              label: 'Recyclage',
++              label: 'Recycling',
+             ),
+             const NavigationDestination(
+               icon: Icon(Icons.info_outline),
+               selectedIcon: Icon(Icons.info),
+-              label: 'Fournisseurs',
++              label: 'Suppliers',
+             ),
+             const NavigationDestination(
+               icon: Icon(Icons.mail_outline),

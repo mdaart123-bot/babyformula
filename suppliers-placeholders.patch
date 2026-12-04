@@ -1,0 +1,199 @@
+diff --git a/lib/data/catalog.dart b/lib/data/catalog.dart
+index 766e419..615f332 100644
+--- a/lib/data/catalog.dart
++++ b/lib/data/catalog.dart
+@@ -148,16 +148,58 @@ class Catalog {
+       id: 'lab',
+       title: 'Laboratory Equipment and Instrumentation Suppliers',
+       icon: Icons.science_outlined,
++      suppliers: [
++        Supplier(
++          name: 'Supplier name 1',
++          location: 'Placeholder address, City, Algeria',
++          phone: '+213 000 000 000',
++          email: 'contact@supplier1.example',
++        ),
++        Supplier(
++          name: 'Supplier name 2',
++          location: 'Placeholder address, City, Algeria',
++          phone: '+213 000 000 000',
++          email: 'contact@supplier2.example',
++        ),
++      ],
+     ),
+     SupplierCategory(
+       id: 'cereals',
+       title: 'Cereal and Legume Suppliers',
+       icon: Icons.grain,
++      suppliers: [
++        Supplier(
++          name: 'Supplier name 3',
++          location: 'Placeholder address, City, Algeria',
++          phone: '+213 000 000 000',
++          email: 'contact@supplier3.example',
++        ),
++        Supplier(
++          name: 'Supplier name 4',
++          location: 'Placeholder address, City, Algeria',
++          phone: '+213 000 000 000',
++          email: 'contact@supplier4.example',
++        ),
++      ],
+     ),
+     SupplierCategory(
+       id: 'produce',
+       title: 'Fruit and Vegetable Suppliers',
+       icon: Icons.shopping_basket_outlined,
++      suppliers: [
++        Supplier(
++          name: 'Supplier name 5',
++          location: 'Placeholder address, City, Algeria',
++          phone: '+213 000 000 000',
++          email: 'contact@supplier5.example',
++        ),
++        Supplier(
++          name: 'Supplier name 6',
++          location: 'Placeholder address, City, Algeria',
++          phone: '+213 000 000 000',
++          email: 'contact@supplier6.example',
++        ),
++      ],
+     ),
+   ];
+ }
+diff --git a/lib/models/supplier_category.dart b/lib/models/supplier_category.dart
+index d832475..991fd90 100644
+--- a/lib/models/supplier_category.dart
++++ b/lib/models/supplier_category.dart
+@@ -1,13 +1,29 @@
+ import 'package:flutter/material.dart';
+ 
++class Supplier {
++  const Supplier({
++    required this.name,
++    required this.location,
++    required this.phone,
++    required this.email,
++  });
++
++  final String name;
++  final String location;
++  final String phone;
++  final String email;
++}
++
+ class SupplierCategory {
+   const SupplierCategory({
+     required this.id,
+     required this.title,
+     required this.icon,
++    required this.suppliers,
+   });
+ 
+   final String id;
+   final String title;
+   final IconData icon;
+-}
+\ No newline at end of file
++  final List<Supplier> suppliers;
++}
+diff --git a/lib/screens/fournisseurs_page.dart b/lib/screens/fournisseurs_page.dart
+index c4708e2..3078a1d 100644
+--- a/lib/screens/fournisseurs_page.dart
++++ b/lib/screens/fournisseurs_page.dart
+@@ -27,27 +27,43 @@ class FournisseursPage extends StatelessWidget {
+           (category) => Padding(
+             padding: const EdgeInsets.only(bottom: 12),
+             child: AppCard(
+-              child: Row(
++              child: Column(
++                crossAxisAlignment: CrossAxisAlignment.start,
+                 children: [
+-                  Container(
+-                    width: 44,
+-                    height: 44,
+-                    decoration: BoxDecoration(
+-                      color: AppColors.cream,
+-                      borderRadius: BorderRadius.circular(14),
+-                    ),
+-                    child: Icon(category.icon, color: AppColors.forest, size: 22),
+-                  ),
+-                  const SizedBox(width: 12),
+-                  Expanded(
+-                    child: Text(
+-                      category.title,
+-                      style: GoogleFonts.lexendDeca(
+-                        fontWeight: FontWeight.w600,
+-                        height: 1.35,
++                  Row(
++                    children: [
++                      Container(
++                        width: 44,
++                        height: 44,
++                        decoration: BoxDecoration(
++                          color: AppColors.cream,
++                          borderRadius: BorderRadius.circular(14),
++                        ),
++                        child: Icon(category.icon, color: AppColors.forest, size: 22),
+                       ),
+-                    ),
++                      const SizedBox(width: 12),
++                      Expanded(
++                        child: Text(
++                          category.title,
++                          style: GoogleFonts.lexendDeca(
++                            fontWeight: FontWeight.w600,
++                            height: 1.35,
++                          ),
++                        ),
++                      ),
++                    ],
+                   ),
++                  for (final supplier in category.suppliers) ...[
++                    const Divider(height: 24),
++                    Text(
++                      supplier.name,
++                      style: GoogleFonts.lexendDeca(fontWeight: FontWeight.w600, fontSize: 14),
++                    ),
++                    const SizedBox(height: 6),
++                    _InfoRow(icon: Icons.location_on_outlined, text: supplier.location),
++                    _InfoRow(icon: Icons.phone_outlined, text: supplier.phone),
++                    _InfoRow(icon: Icons.mail_outline, text: supplier.email),
++                  ],
+                 ],
+               ),
+             ),
+@@ -56,4 +72,31 @@ class FournisseursPage extends StatelessWidget {
+       ],
+     );
+   }
+-}
+\ No newline at end of file
++}
++
++class _InfoRow extends StatelessWidget {
++  const _InfoRow({required this.icon, required this.text});
++
++  final IconData icon;
++  final String text;
++
++  @override
++  Widget build(BuildContext context) {
++    return Padding(
++      padding: const EdgeInsets.only(top: 4),
++      child: Row(
++        crossAxisAlignment: CrossAxisAlignment.start,
++        children: [
++          Icon(icon, size: 16, color: AppColors.moss),
++          const SizedBox(width: 8),
++          Expanded(
++            child: Text(
++              text,
++              style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 13, height: 1.4),
++            ),
++          ),
++        ],
++      ),
++    );
++  }
++}

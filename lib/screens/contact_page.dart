@@ -33,10 +33,10 @@ class _ContactPageState extends State<ContactPage> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() => _sending = true);
     final sent = await MailHelper.send(
-      subject: 'Message de ${_name.text.trim()}',
+      subject: 'Message from ${_name.text.trim()}',
       body:
-          'Nom : ${_name.text.trim()}\n'
-          'E-mail : ${_email.text.trim()}\n\n'
+          'Name: ${_name.text.trim()}\n'
+          'Email: ${_email.text.trim()}\n\n'
           '${_message.text.trim()}',
     );
     if (!mounted) return;
@@ -45,8 +45,8 @@ class _ContactPageState extends State<ContactPage> {
       SnackBar(
         content: Text(
           sent
-              ? 'Ouverture de votre application de messagerie pour écrire à ${Catalog.email}'
-              : 'Impossible d\'ouvrir la messagerie. Écrivez-nous à ${Catalog.email}',
+              ? 'Opening your mail app to write to ${Catalog.email}'
+              : 'Could not open your mail app. Write to us at ${Catalog.email}',
         ),
         backgroundColor: AppColors.forest,
         behavior: SnackBarBehavior.floating,
@@ -60,12 +60,12 @@ class _ContactPageState extends State<ContactPage> {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
       children: [
         Text(
-          'Contactez-nous',
+          'Contact us',
           style: GoogleFonts.lexendDeca(fontSize: 26, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 6),
         Text(
-          'Un court message suffit. Le formulaire ouvre votre application de messagerie avec l\'adresse de l\'équipe Vitalac.',
+          'A short message is enough. The form opens your mail app with the Vitalac team\'s address.',
           style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 14, height: 1.45),
         ),
         const SizedBox(height: 16),
@@ -89,7 +89,7 @@ class _ContactPageState extends State<ContactPage> {
               ),
               const SizedBox(height: 10),
               Text(
-                'En semaine 9:00–17:00',
+                'Weekdays 9:00–17:00',
                 style: GoogleFonts.lexendDeca(
                   color: AppColors.cream.withValues(alpha: 0.85),
                   fontSize: 13,
@@ -106,19 +106,19 @@ class _ContactPageState extends State<ContactPage> {
               TextFormField(
                 controller: _name,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(labelText: 'Nom'),
+                decoration: const InputDecoration(labelText: 'Name'),
                 validator: (value) =>
-                    value == null || value.trim().isEmpty ? 'Veuillez saisir votre nom' : null,
+                    value == null || value.trim().isEmpty ? 'Please enter your name' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _email,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(labelText: 'Votre e-mail'),
+                decoration: const InputDecoration(labelText: 'Your email'),
                 validator: (value) {
                   final text = value?.trim() ?? '';
                   if (!text.contains('@') || !text.contains('.')) {
-                    return 'Saisissez une adresse e-mail valide';
+                    return 'Enter a valid email address';
                   }
                   return null;
                 },
@@ -130,11 +130,11 @@ class _ContactPageState extends State<ContactPage> {
                 textCapitalization: TextCapitalization.sentences,
                 decoration: const InputDecoration(labelText: 'Message'),
                 validator: (value) =>
-                    value == null || value.trim().length < 8 ? 'Écrivez un court message' : null,
+                    value == null || value.trim().length < 8 ? 'Write a short message' : null,
               ),
               const SizedBox(height: 18),
               PrimaryButton(
-                label: _sending ? 'Ouverture de la messagerie…' : 'Envoyer l\'e-mail',
+                label: _sending ? 'Opening mail app…' : 'Send email',
                 icon: Icons.send_outlined,
                 onPressed: _sending ? null : _send,
               ),

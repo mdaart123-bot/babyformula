@@ -26,7 +26,7 @@ class HomePage extends StatelessWidget {
                 const _HeroBlock(),
                 const SizedBox(height: 22),
                 Text(
-                  'Une première céréale, tout en douceur',
+                  'A first cereal, gentle from the very start',
                   style: GoogleFonts.lexendDeca(
                     fontSize: 26,
                     fontWeight: FontWeight.w600,
@@ -35,10 +35,10 @@ class HomePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Vitalac s\'agit d\'une gamme complète d\'aliments complémentaires, '
-                  'élaborée à partir de légumineuses, de céréales et de légumes locaux. '
-                  'Ces produits sont exempts de conservateurs et d\'additifs chimiques, '
-                  'tout en préservant les nutriments essentiels à la croissance du nourrisson.',
+                  'Vitalac is a complete range of complementary foods, '
+                  'made from local legumes, cereals and vegetables. '
+                  'These products contain no preservatives or chemical additives, '
+                  'while preserving the nutrients essential to infant growth.',
                   style: GoogleFonts.lexendDeca(
                     fontSize: 15,
                     height: 1.55,
@@ -49,7 +49,7 @@ class HomePage extends StatelessWidget {
                 const _FactRow(),
                 const SizedBox(height: 22),
                 Text(
-                  'Dans le sachet',
+                  'In the pouch',
                   style: GoogleFonts.lexendDeca(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
@@ -57,8 +57,8 @@ class HomePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 const _IngredientTile(
-                  title: 'Riz, lentilles et courgettes',
-                  body: 'un mélange complet de céréales, légumes et légumineuses',
+                  title: 'Rice, lentils and oats',
+                  body: 'a complete blend of cereals, vegetables and legumes',
                 ),
                 const SizedBox(height: 10),
                 const SizedBox(height: 22),
@@ -68,7 +68,7 @@ class HomePage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Pensée pour préserver',
+                        'Designed to preserve',
                         style: GoogleFonts.lexendDeca(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -77,9 +77,9 @@ class HomePage extends StatelessWidget {
                       const SizedBox(height: 14),
                       Row(
                         children: [
-                          _TextLink(label: 'Voir la boutique', onTap: onExplore),
+                          _TextLink(label: 'Browse the shop', onTap: onExplore),
                           const SizedBox(width: 18),
-                          _TextLink(label: 'Voir le recyclage', onTap: onRecycle),
+                          _TextLink(label: 'See recycling', onTap: onRecycle),
                         ],
                       ),
                     ],
@@ -144,7 +144,7 @@ class _HeroBlock extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Une nutrition douce,\nde la graine à la cuillère.',
+                  'Gentle nutrition,\nfrom seed to spoon.',
                   style: GoogleFonts.lexendDeca(
                     color: AppColors.white,
                     fontSize: 28,
@@ -154,7 +154,7 @@ class _HeroBlock extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Mélange de céréales, légumes et légumineuses, dès 6 mois',
+                  'A blend of cereals, vegetables and legumes, from 6 months',
                   style: GoogleFonts.lexendDeca(
                     color: AppColors.cream.withValues(alpha: 0.9),
                     fontSize: 13,
@@ -176,11 +176,11 @@ class _FactRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Row(
       children: [
-        Expanded(child: _FactChip(label: 'Dès 6 mois')),
+        Expanded(child: _FactChip(label: 'From 6 months')),
         SizedBox(width: 10),
-        Expanded(child: _FactChip(label: 'Sans additifs')),
+        Expanded(child: _FactChip(label: 'No additives')),
         SizedBox(width: 10),
-        Expanded(child: _FactChip(label: 'Sans conservateurs')),
+        Expanded(child: _FactChip(label: 'No preservatives')),
       ],
     );
   }

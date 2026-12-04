@@ -1,0 +1,205 @@
+From a05fef915ab9eb608024900ca2bb6f642077e6db Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 00:59:31 +0000
+Subject: [PATCH] Translate app text to English
+
+---
+ lib/data/catalog.dart              |  6 ++--
+ lib/screens/fournisseurs_page.dart |  4 +--
+ lib/screens/home_page.dart         | 50 +++++++++++++++---------------
+ lib/screens/shell.dart             |  2 +-
+ 4 files changed, 31 insertions(+), 31 deletions(-)
+
+diff --git a/lib/data/catalog.dart b/lib/data/catalog.dart
+index b5fb662..0b029dc 100644
+--- a/lib/data/catalog.dart
++++ b/lib/data/catalog.dart
+@@ -185,17 +185,17 @@ class Catalog {
+   static const supplierCategories = <SupplierCategory>[
+     SupplierCategory(
+       id: 'lab',
+-      title: "Fournisseurs d'Équipements et d'Instrumentation de Laboratoire",
++      title: 'Laboratory Equipment and Instrumentation Suppliers',
+       icon: Icons.science_outlined,
+     ),
+     SupplierCategory(
+       id: 'cereals',
+-      title: 'Fournisseurs de Céréales et Légumineuses',
++      title: 'Cereal and Legume Suppliers',
+       icon: Icons.grain,
+     ),
+     SupplierCategory(
+       id: 'produce',
+-      title: 'Fournisseurs de Fruits et Légumes',
++      title: 'Fruit and Vegetable Suppliers',
+       icon: Icons.shopping_basket_outlined,
+     ),
+   ];
+diff --git a/lib/screens/fournisseurs_page.dart b/lib/screens/fournisseurs_page.dart
+index 93cabd8..a7c4bc7 100644
+--- a/lib/screens/fournisseurs_page.dart
++++ b/lib/screens/fournisseurs_page.dart
+@@ -14,12 +14,12 @@ class FournisseursPage extends StatelessWidget {
+       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+       children: [
+         Text(
+-          'Fournisseurs',
++          'Suppliers',
+           style: GoogleFonts.lexendDeca(fontSize: 26, fontWeight: FontWeight.w600),
+         ),
+         const SizedBox(height: 6),
+         Text(
+-          'Nos catégories de fournisseurs.',
++          'Our supplier categories.',
+           style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 14, height: 1.45),
+         ),
+         const SizedBox(height: 16),
+diff --git a/lib/screens/home_page.dart b/lib/screens/home_page.dart
+index e017c79..c4bba58 100644
+--- a/lib/screens/home_page.dart
++++ b/lib/screens/home_page.dart
+@@ -26,7 +26,7 @@ class HomePage extends StatelessWidget {
+                 const _HeroBlock(),
+                 const SizedBox(height: 22),
+                 Text(
+-                  'Une première céréale, tout en douceur',
++                  'A first cereal, gentle from the start',
+                   style: GoogleFonts.lexendDeca(
+                     fontSize: 26,
+                     fontWeight: FontWeight.w600,
+@@ -35,10 +35,10 @@ class HomePage extends StatelessWidget {
+                 ),
+                 const SizedBox(height: 10),
+                 Text(
+-                  'Little Leaf est un aliment de complément pour la diversification, '
+-                  'à base de céréales, de légumineuses et de légumes. '
+-                  'Les ingrédients sont locaux, la liste est courte, '
+-                  'et la lyophilisation préserve ce qui compte pour bébé.',
++                  'Little Leaf is a complementary food for weaning, '
++                  'made from cereals, legumes and vegetables. '
++                  'The ingredients are local, the list is short, '
++                  'and freeze-drying preserves what matters for baby.',
+                   style: GoogleFonts.lexendDeca(
+                     fontSize: 15,
+                     height: 1.55,
+@@ -49,7 +49,7 @@ class HomePage extends StatelessWidget {
+                 const _FactRow(),
+                 const SizedBox(height: 22),
+                 Text(
+-                  'Dans le sachet',
++                  'In the pouch',
+                   style: GoogleFonts.lexendDeca(
+                     fontSize: 18,
+                     fontWeight: FontWeight.w600,
+@@ -57,20 +57,20 @@ class HomePage extends StatelessWidget {
+                 ),
+                 const SizedBox(height: 12),
+                 const _IngredientTile(
+-                  title: 'Riz et avoine',
+-                  body: 'Des céréales douces et faciles à digérer, sources d\'énergie et de fibres.',
++                  title: 'Rice and oats',
++                  body: 'Gentle, easy-to-digest cereals, sources of energy and fibre.',
+                 ),
+                 const SizedBox(height: 10),
+                 const _IngredientTile(
+-                  title: 'Lentilles',
+-                  body: 'Riches en lysine, fer, zinc et folates. Associées aux céréales, '
+-                      'elles complètent leurs protéines.',
++                  title: 'Lentils',
++                  body: 'Rich in lysine, iron, zinc and folate. Paired with cereals, '
++                      'they complete the protein.',
+                 ),
+                 const SizedBox(height: 10),
+                 const _IngredientTile(
+-                  title: 'Légumes et fruits',
+-                  body: 'Carotte, betterave, courgette et pomme, pour varier les saveurs '
+-                      'dès les premières cuillères.',
++                  title: 'Vegetables and fruit',
++                  body: 'Carrot, beetroot, courgette and apple, to vary the flavours '
++                      'from the very first spoonfuls.',
+                 ),
+                 const SizedBox(height: 22),
+                 AppCard(
+@@ -79,7 +79,7 @@ class HomePage extends StatelessWidget {
+                     crossAxisAlignment: CrossAxisAlignment.start,
+                     children: [
+                       Text(
+-                        'Pensée pour préserver',
++                        'Designed to preserve',
+                         style: GoogleFonts.lexendDeca(
+                           fontSize: 16,
+                           fontWeight: FontWeight.w600,
+@@ -87,9 +87,9 @@ class HomePage extends StatelessWidget {
+                       ),
+                       const SizedBox(height: 8),
+                       Text(
+-                        'Trempage des légumineuses, cuisson vapeur, puis lyophilisation : '
+-                        'une texture lisse et peu épaisse, des nutriments mieux conservés '
+-                        'et une longue conservation.',
++                        'Soaked legumes, steam cooking, then freeze-drying: '
++                        'a smooth, thin texture, better-preserved nutrients '
++                        'and a long shelf life.',
+                         style: GoogleFonts.lexendDeca(
+                           fontSize: 13.5,
+                           height: 1.5,
+@@ -99,9 +99,9 @@ class HomePage extends StatelessWidget {
+                       const SizedBox(height: 14),
+                       Row(
+                         children: [
+-                          _TextLink(label: 'Voir la boutique', onTap: onExplore),
++                          _TextLink(label: 'View the shop', onTap: onExplore),
+                           const SizedBox(width: 18),
+-                          _TextLink(label: 'Voir le recyclage', onTap: onRecycle),
++                          _TextLink(label: 'View recycling', onTap: onRecycle),
+                         ],
+                       ),
+                     ],
+@@ -171,7 +171,7 @@ class _HeroBlock extends StatelessWidget {
+                 ),
+                 const SizedBox(height: 8),
+                 Text(
+-                  'Une nutrition douce,\nde la graine à la cuillère.',
++                  'Gentle nutrition,\nfrom seed to spoon.',
+                   style: GoogleFonts.lexendDeca(
+                     color: AppColors.white,
+                     fontSize: 28,
+@@ -181,7 +181,7 @@ class _HeroBlock extends StatelessWidget {
+                 ),
+                 const SizedBox(height: 12),
+                 Text(
+-                  'Dès 6 mois · céréales et légumineuses · lyophilisé',
++                  'From 6 months · cereals and legumes · freeze-dried',
+                   style: GoogleFonts.lexendDeca(
+                     color: AppColors.cream.withValues(alpha: 0.9),
+                     fontSize: 13,
+@@ -203,11 +203,11 @@ class _FactRow extends StatelessWidget {
+   Widget build(BuildContext context) {
+     return const Row(
+       children: [
+-        Expanded(child: _FactChip(label: 'Lyophilisé')),
++        Expanded(child: _FactChip(label: 'Freeze-dried')),
+         SizedBox(width: 10),
+-        Expanded(child: _FactChip(label: 'Dès 6 mois')),
++        Expanded(child: _FactChip(label: 'From 6 months')),
+         SizedBox(width: 10),
+-        Expanded(child: _FactChip(label: 'Sans lait')),
++        Expanded(child: _FactChip(label: 'Dairy-free')),
+       ],
+     );
+   }
+diff --git a/lib/screens/shell.dart b/lib/screens/shell.dart
+index 8e9f9a0..e7b89dc 100644
+--- a/lib/screens/shell.dart
++++ b/lib/screens/shell.dart
+@@ -25,7 +25,7 @@ class _AppShellState extends State<AppShell> {
+   @override
+   Widget build(BuildContext context) {
+     final cart = CartScope.of(context);
+-    final titles = ['Home', 'Explore', 'Cart', 'Recycle', 'Fournisseurs', 'Contact'];
++    final titles = ['Home', 'Explore', 'Cart', 'Recycle', 'Suppliers', 'Contact'];
+ 
+     return Scaffold(
+       appBar: AppBar(
+-- 
+2.43.0
+

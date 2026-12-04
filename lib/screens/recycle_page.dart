@@ -58,7 +58,7 @@ class _RecyclePageState extends State<RecyclePage> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Contact direct uniquement',
+                    'Direct contact only',
                     style: GoogleFonts.lexendDeca(
                       fontSize: 20,
                       fontWeight: FontWeight.w600,
@@ -66,7 +66,7 @@ class _RecyclePageState extends State<RecyclePage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Les flux de déchets ne sont pas vendus en boutique. Dites-nous qui vous êtes et nous écrirons à l\'équipe de l\'usine.',
+                    'Waste streams are not sold in the shop. Tell us who you are and we will write to the plant team.',
                     style: GoogleFonts.lexendDeca(
                       color: AppColors.moss,
                       fontSize: 13.5,
@@ -90,38 +90,38 @@ class _RecyclePageState extends State<RecyclePage> {
                   const SizedBox(height: 14),
                   TextFormField(
                     controller: name,
-                    decoration: const InputDecoration(labelText: 'Votre nom'),
+                    decoration: const InputDecoration(labelText: 'Your name'),
                     validator: (value) =>
-                        value == null || value.trim().isEmpty ? 'Obligatoire' : null,
+                        value == null || value.trim().isEmpty ? 'Required' : null,
                   ),
                   const SizedBox(height: 10),
                   TextFormField(
                     controller: phone,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(labelText: 'Téléphone'),
+                    decoration: const InputDecoration(labelText: 'Phone'),
                     validator: (value) =>
-                        value == null || value.trim().length < 8 ? 'Obligatoire' : null,
+                        value == null || value.trim().length < 8 ? 'Required' : null,
                   ),
                   const SizedBox(height: 10),
                   TextFormField(
                     controller: note,
                     maxLines: 3,
-                    decoration: const InputDecoration(labelText: 'Usage prévu'),
+                    decoration: const InputDecoration(labelText: 'Intended use'),
                   ),
                   const SizedBox(height: 16),
                   PrimaryButton(
-                    label: 'Écrire à l\'usine',
+                    label: 'Write to the plant',
                     icon: Icons.mail_outline,
                     onPressed: () async {
                       if (!(formKey.currentState?.validate() ?? false)) return;
                       final titles = _chosen.map((item) => item.title).join(', ');
                       final sent = await MailHelper.send(
-                        subject: 'Demande sur les déchets : $titles',
+                        subject: 'Waste request: $titles',
                         body:
-                            'Nom : ${name.text.trim()}\n'
-                            'Téléphone : ${phone.text.trim()}\n'
-                            'Flux : $titles\n'
-                            'Usage : ${note.text.trim()}',
+                            'Name: ${name.text.trim()}\n'
+                            'Phone: ${phone.text.trim()}\n'
+                            'Streams: $titles\n'
+                            'Use: ${note.text.trim()}',
                       );
                       if (context.mounted) {
                         Navigator.pop(context);
@@ -129,8 +129,8 @@ class _RecyclePageState extends State<RecyclePage> {
                           SnackBar(
                             content: Text(
                               sent
-                                  ? 'Ouverture de votre application de messagerie'
-                                  : 'Impossible d\'ouvrir la messagerie. Écrivez à ${Catalog.email}',
+                                  ? 'Opening your mail app'
+                                  : 'Could not open your mail app. Write to ${Catalog.email}',
                             ),
                             backgroundColor: AppColors.forest,
                             behavior: SnackBarBehavior.floating,
@@ -158,12 +158,12 @@ class _RecyclePageState extends State<RecyclePage> {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
       children: [
         Text(
-          'Recyclage',
+          'Recycling',
           style: GoogleFonts.lexendDeca(fontSize: 26, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 6),
         Text(
-          'Sous-produits de la ligne de formules. Sélectionnez les flux souhaités, puis demandez-les par contact direct.',
+          'By-products of the formula line. Select the streams you want, then request them through direct contact.',
           style: GoogleFonts.lexendDeca(color: AppColors.moss, fontSize: 14, height: 1.45),
         ),
         const SizedBox(height: 16),
@@ -249,8 +249,8 @@ class _RecyclePageState extends State<RecyclePage> {
         const SizedBox(height: 8),
         PrimaryButton(
           label: _selected.isEmpty
-              ? 'Sélectionnez un type de déchet'
-              : 'Demander ${_selected.length} flux',
+              ? 'Select a waste type'
+              : 'Request ${_selected.length} stream${_selected.length == 1 ? '' : 's'}',
           icon: Icons.handshake_outlined,
           onPressed: _selected.isEmpty ? null : _requestContact,
         ),
