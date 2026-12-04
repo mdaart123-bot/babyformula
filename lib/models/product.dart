@@ -25,5 +25,5 @@ class Product {
   final IconData icon;
   final String imageAsset;
 
-  String get priceLabel => '\$${price.toStringAsFixed(2)}';
+  String get priceLabel => '${price.toStringAsFixed(2)} DA';
 }

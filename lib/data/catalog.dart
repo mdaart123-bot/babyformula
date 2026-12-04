@@ -24,17 +24,6 @@ class Catalog {
       imageAsset: 'assets/images/product_cereal.jpg',
     ),
     Product(
-      id: 'cerealpops',
-      name: 'Cereal Pops',
-      subtitle: 'A tasty, organic cereal breakfast',
-      description: 'Delicious breakfast made with a blend of carefully selected cereals, vegetables, and legumes',
-      price: 1200,
-      weight: '400 g',
-      stage: ProductStage.stage2,
-      icon: Icons.spa_outlined,
-      imageAsset: 'assets/images/product_4s1.jpg',
-    ),
-    Product(
       id: 's1n',
       name: 'COMING SOON',
       subtitle: '-',
