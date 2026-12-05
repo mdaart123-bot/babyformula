@@ -22,6 +22,22 @@ class Catalog {
       stage: ProductStage.stage1,
       icon: Icons.grain_outlined,
       imageAsset: 'assets/images/product_cereal.jpg',
+      // TODO: replace with the lab-verified values from the product label.
+      ingredients: [
+        'Rice',
+        'Legumes (red lentils)',
+        'Local vegetables (Zucchini)',
+      ],
+      nutritionBasis: 'per 100 g',
+      nutrition: [
+        NutritionRow('Energy', '251.4 kcal'),
+        NutritionRow('Fat', '0.6 g'),
+        NutritionRow('Carbohydrate', '52 g'),
+        NutritionRow('Fibre', '3.4 g'),
+        NutritionRow('Protein', '9.5 g'),
+        NutritionRow('Minerals', '0.04 g'),
+        NutritionRow('Vitamin C', '24.64 mg'),
+      ],
     ),
     Product(
       id: 's1n',

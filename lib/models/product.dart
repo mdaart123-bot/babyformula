@@ -2,6 +2,14 @@ import 'package:flutter/material.dart';
 
 enum ProductStage { all, stage1, stage2, stage3, specialty }
 
+class NutritionRow {
+  const NutritionRow(this.label, this.value, {this.indent = false});
+
+  final String label;
+  final String value;
+  final bool indent;
+}
+
 class Product {
   const Product({
     required this.id,
@@ -13,6 +21,9 @@ class Product {
     required this.stage,
     required this.icon,
     required this.imageAsset,
+    this.ingredients = const [],
+    this.nutrition = const [],
+    this.nutritionBasis = 'per 100 g',
   });
 
   final String id;
@@ -24,6 +35,11 @@ class Product {
   final ProductStage stage;
   final IconData icon;
   final String imageAsset;
+  final List<String> ingredients;
+  final List<NutritionRow> nutrition;
+  final String nutritionBasis;
+
+  bool get hasDetails => ingredients.isNotEmpty || nutrition.isNotEmpty;
 
   String get priceLabel => '${price.toStringAsFixed(2)} DA';
 }

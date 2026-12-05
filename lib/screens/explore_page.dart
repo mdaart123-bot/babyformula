@@ -179,10 +179,19 @@ class _FilterChip extends StatelessWidget {
   }
 }
 
-class _ProductCard extends StatelessWidget {
+class _ProductCard extends StatefulWidget {
   const _ProductCard({required this.product});
 
   final Product product;
+
+  @override
+  State<_ProductCard> createState() => _ProductCardState();
+}
+
+class _ProductCardState extends State<_ProductCard> {
+  bool _expanded = false;
+
+  Product get product => widget.product;
 
   @override
   Widget build(BuildContext context) {
@@ -193,76 +202,229 @@ class _ProductCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PhotoFrame(
-            asset: product.imageAsset,
-            height: 168,
-            borderRadius: BorderRadius.zero,
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          InkWell(
+            onTap: product.hasDetails
+                ? () => setState(() => _expanded = !_expanded)
+                : null,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      product.name,
-                      style: GoogleFonts.lexendDeca(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
+                PhotoFrame(
+                  asset: product.imageAsset,
+                  height: 168,
+                  borderRadius: BorderRadius.zero,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              product.name,
+                              style: GoogleFonts.lexendDeca(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              '${product.subtitle} · ${product.weight}',
+                              style: GoogleFonts.lexendDeca(
+                                fontSize: 12.5,
+                                color: AppColors.moss,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Text(
+                        product.priceLabel,
+                        style: GoogleFonts.lexendDeca(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  product.description,
+                  style: GoogleFonts.lexendDeca(
+                    fontSize: 13,
+                    height: 1.45,
+                    color: AppColors.forest.withValues(alpha: 0.75),
+                  ),
+                ),
+                if (product.hasDetails) ...[
+                  const SizedBox(height: 10),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _expanded = !_expanded),
+                    child: Row(
+                      children: [
+                        Text(
+                          _expanded ? 'Hide details' : 'Nutrition & ingredients',
+                          style: GoogleFonts.lexendDeca(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.moss,
+                          ),
+                        ),
+                        Icon(
+                          _expanded ? Icons.expand_less : Icons.expand_more,
+                          color: AppColors.moss,
+                          size: 20,
+                        ),
+                      ],
+                    ),
+                  ),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeInOut,
+                    alignment: Alignment.topCenter,
+                    child: _expanded
+                        ? _ProductDetails(product: product)
+                        : const SizedBox(width: double.infinity),
+                  ),
+                ],
+                const SizedBox(height: 14),
+                PrimaryButton(
+                  label: 'Add to cart',
+                  icon: Icons.add_shopping_cart_outlined,
+                  onPressed: () {
+                    cart.add(product);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('${product.name} added'),
+                        behavior: SnackBarBehavior.floating,
+                        backgroundColor: AppColors.forest,
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProductDetails extends StatelessWidget {
+  const _ProductDetails({required this.product});
+
+  final Product product;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = GoogleFonts.lexendDeca(fontSize: 13, color: AppColors.forest);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (product.nutrition.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Text(
+            'Nutritional values',
+            style: GoogleFonts.lexendDeca(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.cream.withValues(alpha: 0.35),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Table(
+              columnWidths: const {
+                0: FlexColumnWidth(3),
+                1: FlexColumnWidth(2),
+              },
+              children: [
+                TableRow(
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(
+                        color: AppColors.moss.withValues(alpha: 0.4),
                       ),
                     ),
-                    Text(
-                      '${product.subtitle} · ${product.weight}',
-                      style: GoogleFonts.lexendDeca(
-                        fontSize: 12.5,
-                        color: AppColors.moss,
-                      ),
+                  ),
+                  children: [
+                    _cell('', label),
+                    _cell(
+                      product.nutritionBasis,
+                      label.copyWith(fontWeight: FontWeight.w600),
+                      alignEnd: true,
                     ),
                   ],
                 ),
-              ),
-              Text(
-                product.priceLabel,
-                style: GoogleFonts.lexendDeca(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
-                ),
-              ),
-            ],
+                for (final row in product.nutrition)
+                  TableRow(
+                    children: [
+                      _cell(
+                        row.label,
+                        label.copyWith(
+                          color: row.indent
+                              ? AppColors.forest.withValues(alpha: 0.65)
+                              : AppColors.forest,
+                        ),
+                        indent: row.indent,
+                      ),
+                      _cell(row.value, label, alignEnd: true),
+                    ],
+                  ),
+              ],
+            ),
           ),
-          const SizedBox(height: 12),
+        ],
+        if (product.ingredients.isNotEmpty) ...[
+          const SizedBox(height: 14),
           Text(
-            product.description,
+            'Ingredients',
+            style: GoogleFonts.lexendDeca(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            product.ingredients.join(', '),
             style: GoogleFonts.lexendDeca(
               fontSize: 13,
               height: 1.45,
               color: AppColors.forest.withValues(alpha: 0.75),
             ),
           ),
-          const SizedBox(height: 14),
-          PrimaryButton(
-            label: 'Add to cart',
-            icon: Icons.add_shopping_cart_outlined,
-            onPressed: () {
-              cart.add(product);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('${product.name} added'),
-                  behavior: SnackBarBehavior.floating,
-                  backgroundColor: AppColors.forest,
-                ),
-              );
-            },
-          ),
-              ],
-            ),
-          ),
         ],
+      ],
+    );
+  }
+
+  Widget _cell(
+    String text,
+    TextStyle style, {
+    bool alignEnd = false,
+    bool indent = false,
+  }) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(indent ? 24 : 12, 8, 12, 8),
+      child: Text(
+        text,
+        textAlign: alignEnd ? TextAlign.end : TextAlign.start,
+        style: style,
       ),
     );
   }
